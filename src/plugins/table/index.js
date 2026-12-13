@@ -29,15 +29,15 @@ function exportText(data){
 /**
  * Create the immutable Table v2 definition with stable row and cell identities.
  * @param {{injectStyles?: boolean, css?: string}} [config]
- * @returns {import('../../plugin-kit/types').BlockPluginDefinition<{withHeadings:boolean,rows:Array<{id:string,cells:Array<{id:string,text:string}>}>}>}
+ * @returns {import('@shelamkoff/rector-model/plugin-kit/types').BlockPluginDefinition<{withHeadings:boolean,rows:Array<{id:string,cells:Array<{id:string,text:string}>}>}>}
  */
 export function createTablePlugin(config = {}) {
-  /** @type {import('../../plugin-kit/types').BlockCapabilities<{withHeadings:boolean,rows:Array<{id:string,cells:Array<{id:string,text:string}>}>}>} */
+  /** @type {import('@shelamkoff/rector-model/plugin-kit/types').BlockCapabilities<{withHeadings:boolean,rows:Array<{id:string,cells:Array<{id:string,text:string}>}>}>} */
   const capabilities=Object.freeze({
     selectionSlice:createTextSelectionSlice(tableDataSchema,true),
     formatting:Object.freeze({inlineTools:true}),
     empty:Object.freeze({isEmpty:(data,context)=>data.rows.every(row=>row.cells.every(cell=>isRichTextEmpty(cell.text,context)))}),
-    shortcuts:Object.freeze(/** @type {import('../../plugin-kit/types').ShortcutCapability<any>} */ ({
+    shortcuts:Object.freeze(/** @type {import('@shelamkoff/rector-model/plugin-kit/types').ShortcutCapability<any>} */ ({
       handle(input,data,context){
         if(input.key==='Enter'&&!input.shiftKey){
           // The nullable shortcut contract rejects a stale/foreign field.
@@ -214,7 +214,7 @@ export function createTablePlugin(config = {}) {
           const cells=new Map()
           const cellKey=tableFieldKey
           const emptyFields=Object.freeze([])
-          /** @type {ReadonlyArray<import('../../plugin-kit/types').EditableField>} */
+          /** @type {ReadonlyArray<import('@shelamkoff/rector-model/plugin-kit/types').EditableField>} */
           let fields=emptyFields
 
           const createRow=rowData=>{
@@ -262,7 +262,7 @@ export function createTablePlugin(config = {}) {
             const liveRows=new Set()
             const liveCells=new Set()
             let fieldIndex=0
-            /** @type {Array<import('../../plugin-kit/types').EditableField> | null} */
+            /** @type {Array<import('@shelamkoff/rector-model/plugin-kit/types').EditableField> | null} */
             let nextFields=null
             data.rows.forEach((rowData,rowIndex)=>{
               liveRows.add(rowData.id)
